@@ -1,0 +1,71 @@
+{
+  "info": {
+    "_postman_id": "270397e5-df98-44cf-8ac4-3d497a28913e",
+    "name": "Transactions",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48615282",
+    "_collection_link": "https://go.postman.co/collection/48615282-270397e5-df98-44cf-8ac4-3d497a28913e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "initialFundRequest",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"toAccount\":\"6a8672b704f5303d64359170\",\r\n    \"amount\":20000,\r\n    \"idempotencyKey\":\"8cd7ed70-15d2-4f73-b41d-20a2fce6c924\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/transaction/system/initial-funds",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "transaction",
+            "system",
+            "initial-funds"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transfering",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"fromAccount\":\"6a8672b704f5303d64359170\",\r\n    \"toAccount\":\"6a86757204f5303d64359175\",\r\n    \"amount\":5000,\r\n    \"idempotencyKey\":\"7975843c-adc9-480f-81da-3e1506c364df\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/transaction",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "transaction"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
