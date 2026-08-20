@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ledger API | Backend Project</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            border-bottom: 1px solid #1e293b;
+            background: #0b1120;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-inner {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 100px 0 80px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            color: #60a5fa;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 60px;
+            line-height: 1.05;
+            max-width: 850px;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 18px;
+            max-width: 750px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #111827;
+        }
+
+        .btn.primary {
+            background: #60a5fa;
+            color: #07101f;
+            border-color: #60a5fa;
+            font-weight: bold;
+        }
+
+        /* SECTIONS */
+
+        section {
+            padding: 70px 0;
+            border-top: 1px solid #1e293b;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .section-description {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        /* CARDS */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* TECH */
+
+        .tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech span {
+            padding: 8px 12px;
+            border: 1px solid #334155;
+            background: #111827;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        /* FLOW */
+
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .flow-box {
+            background: #111827;
+            border: 1px solid #334155;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .arrow {
+            color: #60a5fa;
+        }
+
+        /* API */
+
+        .api-group {
+            background: #111827;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .api-title {
+            padding: 18px 20px;
+            border-bottom: 1px solid #1e293b;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .endpoint {
+            padding: 15px 20px;
+            border-bottom: 1px solid #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .endpoint:last-child {
+            border-bottom: none;
+        }
+
+        .method {
+            width: 60px;
+            text-align: center;
+            padding: 4px 7px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .post {
+            background: #172554;
+            color: #60a5fa;
+        }
+
+        .get {
+            background: #052e1b;
+            color: #4ade80;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+            color: #dbeafe;
+        }
+
+        .protected {
+            margin-left: auto;
+            color: #facc15;
+            font-size: 12px;
+        }
+
+        /* CODE */
+
+        pre {
+            background: #050914;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 20px;
+            overflow-x: auto;
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        /* ARCHITECTURE */
+
+        .architecture {
+            margin-top: 25px;
+        }
+
+        /* WARNING */
+
+        .warning {
+            border-left: 4px solid #facc15;
+            background: #1c1917;
+            padding: 15px;
+            color: #d6d3d1;
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid #1e293b;
+            padding: 40px 0;
+            color: #64748b;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+
+            h1 {
+                font-size: 42px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .endpoint {
+                flex-wrap: wrap;
+            }
+
+            .protected {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+        <div class="container nav-inner">
+
+            <div class="logo">
+                Ledger<span>API</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="#overview">Overview</a>
+                <a href="#architecture">Architecture</a>
+                <a href="#api">API</a>
+                <a href="#flow">Transaction Flow</a>
+                <a href="#testing">Testing</a>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- HERO -->
+
+    <header class="hero">
+
+        <div class="container">
+
+            <span class="tag">
+                Backend Engineering Project
+            </span>
+
+            <h1>
+                Ledger & Transaction
+                Management API
+            </h1>
+
+            <p>
+                A backend system for managing users, accounts,
+                financial transactions and immutable ledger entries
+                using Node.js, Express, MongoDB and JWT authentication.
+            </p>
+
+            <div class="buttons">
+
+                <a href="#testing" class="btn primary">
+                    How to Test
+                </a>
+
+                <a href="#api" class="btn">
+                    API Documentation
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- OVERVIEW -->
+
+    <section id="overview">
+
+        <div class="container">
+
+            <h2>Project Overview</h2>
+
+            <p class="section-description">
+                This project demonstrates a backend architecture for
+                handling account-based money transfers with ledger-driven
+                balance calculation.
+            </p>
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>Authentication</h3>
+                    <p>
+                        User registration, login, JWT authentication,
+                        cookie-based token storage and token blacklisting
+                        during logout.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Account Management</h3>
+                    <p>
+                        Users can create accounts, retrieve their accounts
+                        and securely check account balances.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Ledger System</h3>
+                    <p>
+                        Account balances are derived from immutable
+                        DEBIT and CREDIT ledger entries.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Transactions</h3>
+                    <p>
+                        Transfers create a transaction and corresponding
+                        debit and credit ledger entries.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Idempotency</h3>
+                    <p>
+                        Each transaction requires an idempotency key to
+                        prevent duplicate transaction processing.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>MongoDB Transactions</h3>
+                    <p>
+                        Database sessions are used to keep transaction
+                        and ledger operations atomic.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TECH STACK -->
+
+    <section>
+
+        <div class="container">
+
+            <h2>Technology Stack</h2>
+
+            <p class="section-description">
+                Technologies used to build the backend.
+            </p>
+
+            <div class="tech">
+
+                <span>Node.js</span>
+                <span>Express.js</span>
+                <span>MongoDB</span>
+                <span>Mongoose</span>
+                <span>JWT</span>
+                <span>bcryptjs</span>
+                <span>REST API</span>
+                <span>MongoDB Transactions</span>
+                <span>HTTP Cookies</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ARCHITECTURE -->
+
+    <section id="architecture">
+
+        <div class="container">
+
+            <h2>System Architecture</h2>
+
+            <p class="section-description">
+                High-level request flow through the application.
+            </p>
+
+            <pre>
+Client
+  │
+  ▼
+Express Routes
+  │
+  ▼
+Authentication Middleware
+  │
+  ▼
+Controllers
+  │
+  ├──────────────┬──────────────┐
+  ▼              ▼              ▼
+User Model   Account Model   Transaction Model
+                                 │
+                                 ▼
+                            Ledger Model
+                                 │
+                                 ▼
+                            MongoDB Atlas
+            </pre>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRANSACTION FLOW -->
+
+    <section id="flow">
+
+        <div class="container">
+
+            <h2>Money Transfer Flow</h2>
+
+            <p class="section-description">
+                A transaction follows these steps.
+            </p>
+
+            <div class="flow">
+
+                <div class="flow-box">
+                    1. Validate Request
+                </div>
+
+                <span class="arrow">→</span>
+
+                <div class="flow-box">
+                    2. Check Idempotency
+                </div>
+
+                <span class="arrow">→</span>
+
+                <div class="flow-box">
+                    3. Validate Accounts
+                </div>
+
+                <span class="arrow">→</span>
+
+                <div class="flow-box">
+                    4. Check Balance
+                </div>
+
+                <span class="arrow">→</span>
+
+                <div class="flow-box">
+                    5. Create Transaction
+                </div>
+
+                <span class="arrow">→</span>
+
+                <div class="flow-box">
+                    6. Debit Sender
+                </div>
+
+                <span class="arrow">→</span>
+
+                <div class="flow-box">
+                    7. Credit Receiver
+                </div>
+
+                <span class="arrow">→</span>
+
+                <div class="flow-box">
+                    8. Commit Transaction
+                </div>
+
+            </div>
+
+
+            <div style="margin-top:30px;">
+
+                <h3>Balance Calculation</h3>
+
+                <pre>
+balance = totalCredit - totalDebit
+                </pre>
+
+                <p class="section-description" style="margin-top:15px;">
+                    CREDIT represents money received by an account.
+                    DEBIT represents money sent from an account.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- API -->
+
+    <section id="api">
+
+        <div class="container">
+
+            <h2>API Documentation</h2>
+
+            <p class="section-description">
+                All protected endpoints require authentication.
+            </p>
+
+
+            <!-- AUTH -->
+
+            <div class="api-group">
+
+                <div class="api-title">
+                    Authentication
+                </div>
+
+                <div class="endpoint">
+
+                    <span class="method post">
+                        POST
+                    </span>
+
+                    <code>
+                        /api/auth/register
+                    </code>
+
+                    <span class="protected">
+                        Public
+                    </span>
+
+                </div>
+
+                <div class="endpoint">
+
+                    <span class="method post">
+                        POST
+                    </span>
+
+                    <code>
+                        /api/auth/login
+                    </code>
+
+                    <span class="protected">
+                        Public
+                    </span>
+
+                </div>
+
+                <div class="endpoint">
+
+                    <span class="method post">
+                        POST
+                    </span>
+
+                    <code>
+                        /api/auth/logout
+                    </code>
+
+                    <span class="protected">
+                        Auth
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACCOUNT -->
+
+            <div class="api-group">
+
+                <div class="api-title">
+                    Accounts
+                </div>
+
+                <div class="endpoint">
+
+                    <span class="method post">
+                        POST
+                    </span>
+
+                    <code>
+                        /api/accounts
+                    </code>
+
+                    <span class="protected">
+                        JWT
+                    </span>
+
+                </div>
+
+                <div class="endpoint">
+
+                    <span class="method get">
+                        GET
+                    </span>
+
+                    <code>
+                        /api/accounts/getAccounts
+                    </code>
+
+                    <span class="protected">
+                        JWT
+                    </span>
+
+                </div>
+
+                <div class="endpoint">
+
+                    <span class="method get">
+                        GET
+                    </span>
+
+                    <code>
+                        /api/accounts/balance/:accountId
+                    </code>
+
+                    <span class="protected">
+                        JWT
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- TRANSACTION -->
+
+            <div class="api-group">
+
+                <div class="api-title">
+                    Transactions
+                </div>
+
+                <div class="endpoint">
+
+                    <span class="method post">
+                        POST
+                    </span>
+
+                    <code>
+                        /api/transaction
+                    </code>
+
+                    <span class="protected">
+                        JWT
+                    </span>
+
+                </div>
+
+                <div class="endpoint">
+
+                    <span class="method post">
+                        POST
+                    </span>
+
+                    <code>
+                        /api/transaction/initial-funds
+                    </code>
+
+                    <span class="protected">
+                        System User
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TESTING -->
+
+    <section id="testing">
+
+        <div class="container">
+
+            <h2>How to Test</h2>
+
+            <p class="section-description">
+                The API can be tested using Postman, Thunder Client
+                or any REST API client.
+            </p>
+
+
+            <div class="grid">
+
+
+                <div class="card">
+
+                    <h3>1. Register</h3>
+
+                    <pre>
+POST /api/auth/register
+
+{
+  "name": "Raj",
+  "email": "raj@example.com",
+  "password": "password123"
+}
+                    </pre>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>2. Login</h3>
+
+                    <pre>
+POST /api/auth/login
+
+{
+  "email": "raj@example.com",
+  "password": "password123"
+}
+                    </pre>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>3. Create Account</h3>
+
+                    <pre>
+POST /api/accounts
+
+Authorization:
+Bearer &lt;token&gt;
+                    </pre>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>4. Get Accounts</h3>
+
+                    <pre>
+GET /api/accounts/getAccounts
+
+Authorization:
+Bearer &lt;token&gt;
+                    </pre>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>5. Check Balance</h3>
+
+                    <pre>
+GET
+/api/accounts/balance/:accountId
+
+Authorization:
+Bearer &lt;token&gt;
+                    </pre>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>6. Transfer Money</h3>
+
+                    <pre>
+POST /api/transaction
+
+{
+  "fromAccount": "...",
+  "toAccount": "...",
+  "amount": 500,
+  "idempotencyKey":
+  "unique-key-001"
+}
+                    </pre>
+
+                </div>
+
+            </div>
+
+
+            <div class="warning">
+
+                <strong>Security:</strong>
+                Environment variables such as MongoDB URI,
+                JWT secret and email credentials must never be
+                exposed in the frontend, GitHub repository or
+                public documentation.
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT STRUCTURE -->
+
+    <section>
+
+        <div class="container">
+
+            <h2>Project Structure</h2>
+
+            <p class="section-description">
+                Backend follows a controller, model, route,
+                middleware and service based structure.
+            </p>
+
+            <pre>
+BACKENDLEDGER
+│
+├── src
+│   │
+│   ├── config
+│   │   └── db.js
+│   │
+│   ├── controllers
+│   │   ├── auth.controller.js
+│   │   ├── account.controller.js
+│   │   └── transaction.controller.js
+│   │
+│   ├── middleware
+│   │   └── auth.middleware.js
+│   │
+│   ├── models
+│   │   ├── user.model.js
+│   │   ├── account.model.js
+│   │   ├── ledger.model.js
+│   │   ├── transaction.model.js
+│   │   └── blacklist.model.js
+│   │
+│   ├── routes
+│   │   ├── auth.routes.js
+│   │   ├── account.routes.js
+│   │   └── transaction.routes.js
+│   │
+│   ├── services
+│   │   └── email.services.js
+│   │
+│   └── app.js
+│
+├── server.js
+├── package.json
+└── .env
+            </pre>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <strong>Ledger API</strong>
+
+            <p>
+                Node.js · Express · MongoDB · Mongoose · JWT
+            </p>
+
+            <p style="margin-top:10px;">
+                Backend Engineering Project
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
