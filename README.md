@@ -45,7 +45,7 @@ The main goal was not just to create CRUD APIs, but to understand how transactio
 
 Instead of storing a mutable balance directly inside an account, the system derives the balance from the account's ledger entries.
 
-```text
+```
 Balance = Total CREDIT - Total DEBIT
 ✨ Features
 🔐 Authentication
